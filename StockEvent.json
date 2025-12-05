@@ -1,0 +1,46 @@
+{
+  "name": "StockEvent",
+  "type": "object",
+  "properties": {
+    "item_id": {
+      "type": "string",
+      "description": "Reference to Item"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "sale",
+        "receipt",
+        "adjustment",
+        "count"
+      ],
+      "description": "Type of stock event"
+    },
+    "quantity": {
+      "type": "number",
+      "description": "Quantity change (positive or negative)"
+    },
+    "previous_qty": {
+      "type": "number",
+      "description": "Stock level before event"
+    },
+    "new_qty": {
+      "type": "number",
+      "description": "Stock level after event"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the event occurred"
+    }
+  },
+  "required": [
+    "item_id",
+    "type",
+    "quantity"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "name": "Forecast",
+  "type": "object",
+  "properties": {
+    "item_id": {
+      "type": "string",
+      "description": "Reference to Item"
+    },
+    "horizon_days": {
+      "type": "number",
+      "enum": [
+        30,
+        60,
+        90
+      ],
+      "description": "Forecast period in days"
+    },
+    "forecast_qty": {
+      "type": "number",
+      "description": "Predicted quantity needed"
+    },
+    "confidence": {
+      "type": "number",
+      "description": "Confidence score 0-1"
+    },
+    "method": {
+      "type": "string",
+      "description": "Forecasting method used"
+    },
+    "safety_stock": {
+      "type": "number",
+      "description": "Recommended safety stock level"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When forecast was generated"
+    }
+  },
+  "required": [
+    "item_id",
+    "horizon_days",
+    "forecast_qty"
+  ]
+}

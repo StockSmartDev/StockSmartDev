@@ -1,0 +1,90 @@
+{
+  "name": "Item",
+  "type": "object",
+  "properties": {
+    "sku": {
+      "type": "string",
+      "description": "Stock keeping unit identifier"
+    },
+    "name": {
+      "type": "string",
+      "description": "Item name"
+    },
+    "description": {
+      "type": "string",
+      "description": "Item description"
+    },
+    "barcode": {
+      "type": "string",
+      "description": "Barcode for scanning"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "hardware",
+        "tools",
+        "keys",
+        "locks",
+        "electronics",
+        "supplies",
+        "other"
+      ],
+      "default": "other"
+    },
+    "cost": {
+      "type": "number",
+      "description": "Unit cost"
+    },
+    "price": {
+      "type": "number",
+      "description": "Selling price"
+    },
+    "unit": {
+      "type": "string",
+      "default": "each",
+      "description": "Unit of measurement"
+    },
+    "on_hand": {
+      "type": "number",
+      "default": 0,
+      "description": "Current stock quantity"
+    },
+    "reorder_point": {
+      "type": "number",
+      "default": 10,
+      "description": "Minimum quantity before reorder"
+    },
+    "reorder_qty": {
+      "type": "number",
+      "default": 50,
+      "description": "Quantity to order when restocking"
+    },
+    "lead_time_days": {
+      "type": "number",
+      "default": 7,
+      "description": "Days from order to delivery"
+    },
+    "min_order_qty": {
+      "type": "number",
+      "default": 1,
+      "description": "Minimum order quantity"
+    },
+    "preferred_vendor": {
+      "type": "string",
+      "description": "Preferred supplier name"
+    },
+    "image_url": {
+      "type": "string",
+      "description": "Product image URL"
+    },
+    "last_counted": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last physical count timestamp"
+    }
+  },
+  "required": [
+    "sku",
+    "name"
+  ]
+}

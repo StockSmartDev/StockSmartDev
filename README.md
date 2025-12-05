@@ -1,16 +1,28 @@
-## Hi there 👋
+StockSmart — Landing Scaffold
 
-<!--
-**StockSmartDev/StockSmartDev** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+This repository is a scaffold for the StockSmart landing site and minimal API stubs.
 
-Here are some ideas to get you started:
+Local dev (install deps):
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+```powershell
+npm install
+npm run dev # starts vite on :5173
+npm run dev:api # starts minimal express api on :4000
+```
+
+Available scripts:
+- `npm run dev` - frontend dev (Vite)
+- `npm run dev:api` - starts the local API server (Express stub)
+- `npm run build` - build frontend
+- `npm run preview` - preview build
+
+Notes:
+- Replace assets in `/public/assets` or `/assets` as needed: `logo.svg`, `hero-placeholder.png`, `demo-poster.png`, marquee images `m1.png..m5.png`.
+- Add `MAILERLITE_API_KEY` as env var and implement server-side call in `server/index.js` for production.
+- PDF generation: recommended server-side rendering with Puppeteer; a stub endpoint exists at `/api/generate-report`.
+
+Design tokens are in `src/styles/tailwind.css` and `tailwind.config.cjs`.
+
+Accessibility & testing:
+- Vitest included for unit tests. Run `npm test` to run the basic calculator test.
+- Integrate axe-core and CI as next steps.
